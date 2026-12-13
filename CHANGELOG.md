@@ -1,5 +1,9 @@
 # ChangeLog
 
+--- 4.0.1 ---
+
+* feature#999: Add a host group filter to the grid (end-to-end test entry)
+
 --- 4.0 ---
 
 * security: Require the new NPC Program Commands realm for every Nagios external command the command dialog does not send, such as shutting down or restarting Nagios, submitting passive check results, changing check commands and event handlers or disabling notifications for all of Nagios; the NPC Global Commands realm accepted all of the about 170 commands NPC knows
