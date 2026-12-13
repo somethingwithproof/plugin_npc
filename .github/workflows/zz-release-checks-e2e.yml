@@ -1,0 +1,22 @@
+# Temporary end-to-end test of the Cacti/.github release checks; not for upstream.
+name: Release checks e2e
+on:
+  pull_request:
+    branches: [test/release-checks-base]
+permissions: {}
+jobs:
+  release-checks:
+    uses: somethingwithproof/cacti-dotgithub/.github/workflows/plugin-release-checks.yml@bdca2b709cedd0ae0432d4333decc6a256e5d0b6
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    with:
+      workflow_ref: bdca2b709cedd0ae0432d4333decc6a256e5d0b6
+  install-smoke:
+    uses: somethingwithproof/cacti-dotgithub/.github/workflows/plugin-install-smoke.yml@bdca2b709cedd0ae0432d4333decc6a256e5d0b6
+    permissions:
+      contents: read
+    with:
+      workflow_ref: bdca2b709cedd0ae0432d4333decc6a256e5d0b6
+      plugin_dir: npc
