@@ -203,7 +203,7 @@ jobs:
       run: echo -n "${{ env.CACTI }}" | sudo tee ${{ github.workspace }}/cacti/plugins/npc/tests/.cacti-version > /dev/null
 
     # The installer runs as root and leaves cacti.log owned by root. The
-    # end-to-end tests in tests/E2E/RealServerTest.php serve this Cacti with
+    # end-to-end tests in tests/e2e/RealServerTest.php serve this Cacti with
     # PHP's built-in server and cut the log back after provoking warnings, so
     # they skip unless the runner can write it.
     - name: Make the Cacti log writable for the tests
@@ -212,7 +212,7 @@ jobs:
         sudo find ${{ github.workspace }}/cacti/log -type d -exec chmod 775 {} \;
         sudo find ${{ github.workspace }}/cacti/log -type f -exec chmod 664 {} \;
 
-    # tests/E2E/LivestatusServerTest.php drives a real Naemon through
+    # tests/e2e/LivestatusServerTest.php drives a real Naemon through
     # Livestatus. The image pins its base by digest and the Naemon packages by
     # version and signing key; see tests/naemon/Dockerfile.
     - name: Build the Naemon test image
